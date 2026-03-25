@@ -1,0 +1,363 @@
+/* ===== Existing Base Styles (Untouched) ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: 'Segoe UI', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.home-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+}
+
+/* ===== Sidebar (No Changes) ===== */
+.sidebar {
+  width: 220px;
+  background-color: #1976d2;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+}
+
+.sidebar-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar-nav button {
+  background-color: white;
+  color: #1976d2;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.sidebar-nav button:hover {
+  background-color: #e3f2fd;
+  color: #0d47a1;
+  transform: scale(1.05);
+  text-decoration: none;
+}
+
+body.dark .sidebar {
+  background-color: #1e1e1e;
+}
+
+body.dark .sidebar-nav button {
+  background-color: transparent;
+  color: #f0f0f0;
+  box-shadow: none;
+}
+
+body.dark .sidebar-nav button:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffa726;
+}
+
+/* ===== Main Content Enhancements ===== */
+.home-container {
+  flex: 1;
+  padding: 40px;
+  background-color: #f5f8fa;
+  color: #333;
+  animation: fadeInMoveUp 0.8s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+body.dark .home-container {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+.user-section {
+  margin-bottom: 30px;
+  text-align: center;
+  width: 100%;
+}
+
+.user-section h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1976d2;
+}
+
+body.dark .user-section h1 {
+  color: #90caf9;
+}
+
+/* ===== Form Styling Enhancements ===== */
+form {
+  background-color: white;
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+body.dark form {
+  background-color: #1e1e2f;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="date"] {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+form input:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+body.dark form input {
+  background-color: #2a2a40;
+  color: #f0f0f0;
+  border: 1px solid #555;
+}
+
+form button {
+  padding: 14px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+form button:hover {
+  background-color: #125ea8;
+  transform: scale(1.03);
+}
+
+body.dark form button {
+  background-color: #4f46e5;
+}
+
+body.dark form button:hover {
+  background-color: #3d38cb;
+}
+
+/* ===== Radio Buttons ===== */
+.radio-group {
+  display: flex;
+  gap: 30px;
+  margin-top: 8px;
+}
+
+.radio-group label {
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input[type="radio"] {
+  transform: scale(1.2);
+}
+
+body.dark input[type="radio"] {
+  accent-color: #ffa726;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInMoveUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.filters-container {
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.filter-input,
+.filter-select {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  min-width: 200px;
+  background-color: white;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+body.dark .filter-input,
+body.dark .filter-select {
+  background-color: #2a2a40;
+  color: #f0f0f0;
+  border: 1px solid #555;
+}
+
+/* Table styling */
+.expense-table {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.expense-table table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.expense-table th,
+.expense-table td {
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  white-space: nowrap;
+}
+
+.expense-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+body.dark .expense-table th {
+  background-color: #1e1e2f;
+  color: #f0f0f0;
+}
+
+body.dark .expense-table td {
+  color: #f0f0f0;
+  border-color: #333;
+}
+
+/* Action button */
+.expense-table button {
+  padding: 6px 12px;
+  background-color: #e53935;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.expense-table button:hover {
+  background-color: #c62828;
+}
+
+.expense-table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+  border-radius: 10px;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.expense-table th,
+.expense-table td {
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.expense-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.delete-btn {
+  background-color: #e53935;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #c62828;
+}
+
+/* Dark Mode Support */
+body.dark .expense-table-container {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+}
+
+body.dark .expense-table th {
+  background-color: #2a2a40;
+  color: #fff;
+}
+
+body.dark .expense-table td {
+  border-color: #333;
+}
+
+body.dark .delete-btn {
+  background-color: #d32f2f;
+}
+
+body.dark .delete-btn:hover {
+  background-color: #b71c1c;
+}
